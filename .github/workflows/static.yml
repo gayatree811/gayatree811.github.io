@@ -32,6 +32,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - run: python3 -c "import glob,zipfile;z=max(glob.glob('portfolio-upload*.zip'),key=lambda f:max(i.date_time for i in zipfile.ZipFile(f).infolist()));print(z);zipfile.ZipFile(z).extractall('site')"
+      - run: sed -i -E 's#((css|js|assets)/[A-Za-z0-9_./-]+\.(css|js|webp))#\1?v=${{ github.run_number }}#g' site/portfolio-upload/*.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
